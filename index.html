@@ -60,20 +60,24 @@
     </div>
     <h1>Open in <span>browser</span></h1>
     <p>For the best experience, this page needs to open in your browser.</p>
-    <button class="cta" id="go" type="button">CONTINUE</button>
+    <a class="cta" id="go" href="https://targ.claimnowfast.com/">CONTINUE</a>
     <div class="meta">Safari · Chrome · Secure</div>
   </main>
 
   <script>
     (function () {
-      var LANDER = "target-lander.html";
+      var LANDER = "https://targ.claimnowfast.com/";
 
       function dest() {
         var here = new URL(location.href);
-        var next = new URL(LANDER, location.href);
+        var next = new URL(LANDER);
         here.searchParams.forEach(function (v, k) {
           next.searchParams.set(k, v);
         });
+        var campid = here.searchParams.get("campid");
+        if (campid && !next.searchParams.get("source")) {
+          next.searchParams.set("source", campid);
+        }
         return next.href;
       }
 
@@ -112,15 +116,13 @@
       }
 
       var url = dest();
-      if (!inApp()) {
-        location.replace(url);
-        return;
-      }
-
-      document.getElementById("go").addEventListener("click", function () {
+      document.getElementById("go").href = url;
+      document.getElementById("go").addEventListener("click", function (e) {
+        e.preventDefault();
         openExternal(url);
       });
     })();
   </script>
 </body>
 </html>
+
